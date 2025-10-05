@@ -1,0 +1,38 @@
+<x-step :step="4">
+    <main class="p-8">
+        <div class="overflow-x-auto shadow ring-1 ring-black/5 sm:rounded-lg">
+            <table class="min-w-full divide-y divide-gray-300">
+                <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Instructor</th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Letters</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                @foreach($instructors as $instructor)
+                    <tr>
+                        <td class="whitespace-nowrap py-4 pl-4 pr-3 text-xl font-slant text-gray-900 sm:pl-6">
+                            {{ $instructor->name }}
+                        </td>
+                        <td class="whitespace-nowrap px-3 py-4">
+                            @if($instructor->letters?->count())
+                                <div class="flex -space-x-1 overflow-hidden">
+                                    @foreach($instructor->letters as $letter)
+                                        <div class="inline-flex font-slant text-2xl items-center justify-center size-8 rounded-full bg-gray-100 text-gray-900/60 ring-2 ring-white">
+                                            {{ $letter }}
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @else
+                                <code>
+                                    Не определено.
+                                </code>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+    </main>
+</x-step>
